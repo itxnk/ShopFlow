@@ -1,0 +1,38 @@
+The following happens:
+1. Your mobile sends a network request.
+2. The Wi-Fi router forwards it to your laptop.
+3. Your laptop receives the request on port 1994.
+4. Docker forwards the request to the frontend container's port 3000.
+5. The POS application responds.
+6. Your mobile displays the POS website.
+
+
+
+       MOBILE PHONE
+       IP: 172.16.150.52
+              |
+              | HTTP Request
+              |
+              v
+         WI-FI ROUTER
+              |
+              | Forwards request
+              |
+              v
+          YOUR LAPTOP
+       IP: 172.16.150.49
+              |
+         Port 1994
+              |
+              v
+       DOCKER CONTAINER
+          Port 3000
+              |
+              v
+        NODEDR POS
+              |
+              v
+       HTTP Response
+              |
+              v
+         MOBILE PHONE
